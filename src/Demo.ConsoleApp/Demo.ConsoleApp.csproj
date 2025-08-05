@@ -27,7 +27,7 @@
     <!-- DeppSeek -->
     <PackageReference Include="DeepSeek.NET" Version="1.2.0" />
     <!-- Google -->
-    <PackageReference Include="Google_GenerativeAI" Version="3.0.0" />
+    <PackageReference Include="Google_GenerativeAI" Version="3.0.0" /> <!-- Connected -->
     <!-- HuggingFace -->
     <PackageReference Include="HuggingFace" Version="0.4.0" />
     <!-- LLama -->

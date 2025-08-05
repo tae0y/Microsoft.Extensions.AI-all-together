@@ -6,6 +6,7 @@ using Microsoft.Extensions.AI;
 using Anthropic.SDK;
 using Amazon.BedrockRuntime;
 using Amazon;
+using GenerativeAI;
 
 class Program
 {
@@ -24,7 +25,7 @@ class Program
         // OpenAI
         Console.WriteLine("----------------------------------------------------------------------------------------");
         var openAIModelName = "gpt-4o-mini";
-        var openAIClient = getOpenAIChatClient(openAIModelName);
+        Microsoft.Extensions.AI.IChatClient openAIClient = getOpenAIChatClient(openAIModelName);
         ChatOptions openAIOptions = new()
         {
             ModelId = openAIModelName,
@@ -35,7 +36,7 @@ class Program
 
         // Anthropic.SDK
         Console.WriteLine("\n\n----------------------------------------------------------------------------------------");
-        var anthropicSDKClient = getAnthropicSDKChatClient();
+        Microsoft.Extensions.AI.IChatClient anthropicSDKClient = getAnthropicSDKChatClient();
         ChatOptions anthropicSDKOptions = new()
         {
             ModelId = Anthropic.SDK.Constants.AnthropicModels.Claude3Haiku,
@@ -46,7 +47,7 @@ class Program
 
         // Anthropic
         Console.WriteLine("\n\n----------------------------------------------------------------------------------------");
-        var anthropicClient = getAnthropicChatClient();
+        Microsoft.Extensions.AI.IChatClient anthropicClient = getAnthropicChatClient();
         ChatOptions anthropicOptions = new()
         {
             ModelId = Anthropic.SDK.Constants.AnthropicModels.Claude3Haiku,
@@ -57,7 +58,7 @@ class Program
 
         // Bedrock
         Console.WriteLine("\n\n----------------------------------------------------------------------------------------");
-        var bedrockClient = getBedrockChatClient();
+        Microsoft.Extensions.AI.IChatClient bedrockClient = getBedrockChatClient();
         ChatOptions bedrockOptions = new()
         {
             ModelId = "amazon.nova-micro-v1:0",
@@ -66,8 +67,14 @@ class Program
         var bedrockResponse = await bedrockClient.GetResponseAsync(messages, bedrockOptions);
         Console.WriteLine($"Bedrock Response: {bedrockResponse}");
 
+        // Google - AI Studio
+        Console.WriteLine("\n\n----------------------------------------------------------------------------------------");
+        GenerativeAI.GenerativeModel googleAIStudioClient = getGoogleAIStudioChatClient();
+        var googleAIResponse = await googleAIStudioClient.GenerateContentAsync(messages.Last().ToString());
+        Console.WriteLine($"Google AI Studio Response: {googleAIResponse}");
 
-
+        // Google - Vertex AI
+        // Not Implemented
     }
 
     /// <summary>
@@ -138,4 +145,18 @@ class Program
             region: RegionEndpoint.USEast1
         ).AsIChatClient();
     }
+
+    /// <summary>
+    /// Get the Google AI Studio chat client.
+    /// </summary>
+    private static GenerativeAI.GenerativeModel getGoogleAIStudioChatClient()
+    {
+        var googleApiKey = config["Google:ApiKey"];
+        if (string.IsNullOrEmpty(googleApiKey))
+        {
+            throw new InvalidOperationException("Google API 키가 설정되어 있지 않습니다.");
+        }
+        return new GoogleAi(googleApiKey).CreateGenerativeModel("models/gemma-3-27b-it");
+    }
+
 }
