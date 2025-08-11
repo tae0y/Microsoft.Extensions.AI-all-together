@@ -1,0 +1,34 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{EA4EBFFE-E995-41F9-9DD4-4250A360C049}") = "OpenChat.AppHost", "OpenChat.AppHost\OpenChat.AppHost.csproj", "{600C849B-EC0D-444C-A7CF-94622400D2D4}"
+EndProject
+Project("{EA4EBFFE-E995-41F9-9DD4-4250A360C049}") = "OpenChat.ServiceDefaults", "OpenChat.ServiceDefaults\OpenChat.ServiceDefaults.csproj", "{A65C3975-D2E0-4550-8AB6-60D70E344D94}"
+EndProject
+Project("{EA4EBFFE-E995-41F9-9DD4-4250A360C049}") = "OpenChat.Web", "OpenChat.Web\OpenChat.Web.csproj", "{FFF4C249-C968-4BCC-8A21-C69105A8ED1C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{600C849B-EC0D-444C-A7CF-94622400D2D4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{600C849B-EC0D-444C-A7CF-94622400D2D4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{600C849B-EC0D-444C-A7CF-94622400D2D4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{600C849B-EC0D-444C-A7CF-94622400D2D4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A65C3975-D2E0-4550-8AB6-60D70E344D94}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A65C3975-D2E0-4550-8AB6-60D70E344D94}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A65C3975-D2E0-4550-8AB6-60D70E344D94}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A65C3975-D2E0-4550-8AB6-60D70E344D94}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FFF4C249-C968-4BCC-8A21-C69105A8ED1C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FFF4C249-C968-4BCC-8A21-C69105A8ED1C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FFF4C249-C968-4BCC-8A21-C69105A8ED1C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FFF4C249-C968-4BCC-8A21-C69105A8ED1C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
